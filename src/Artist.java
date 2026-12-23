@@ -17,3 +17,29 @@ public class Artist {
         this.genre = genre;
         this.debutYear = debutYear;
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public int getDebutYear() {
+        return debutYear;
+    }
+
+    public boolean isActiveIn(int year) {
+        return debutYear > 0 && year >= debutYear;
+    }
+
+    @Override
+    public String toString() {
+        String text = name + " (" + genre;
+        if (debutYear > 0) {
+            text += ", since " + debutYear;
+        }
+        return text + ")";
+    }
+}
